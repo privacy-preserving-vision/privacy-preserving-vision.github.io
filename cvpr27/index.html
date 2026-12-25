@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  PriVision at CVPR 2027: the workshop's website. This folder is a complete site of its own.
+  The PriVision home page, which lists every event, is a separate project.
+
+  LINKS TO THE HOME PAGE
+  This page links to the home page as "../" (three places: the PriVision name in the navigation,
+  the "All PriVision events" link in the ribbon, and the footer). That works when this site is
+  served one folder below the home page, for example
+      home page   https://privacy-preserving-vision.github.io/
+      this site   https://privacy-preserving-vision.github.io/cvpr27/
+  With a different layout, replace "../" with the home page's full address.
+
+  MAKING A SITE FOR A NEW EVENT
+  1. Copy this whole folder into a new project, named for the event (for example eccv28).
+  2. In its index.html, rewrite the two blocks marked EDITION START ... EDITION END:
+       Block 1: the event ribbon (event, date, place).
+       Block 2: call for papers, timeline, people, program and contact.
+     The header and the Overview section describe PriVision itself and normally stay as they are.
+  3. Update the <title> and the description tags below.
+  4. Add the event to the list on the home page (see the note at the top of that project's index.html).
+
+  PORTRAITS
+  Portraits live in assets/people/, one square image per person (at least 400 x 400 px), named like
+  hui-wei.jpg. If a file is missing, the page shows the person's initials instead.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriVision workshop at CVPR 2027</title>
+<meta name="claude:search" content="Website for PriVision, the workshop on Privacy-Preserving Vision: Seeing Without Identifying, currently held with CVPR 2027 in Seattle. Visitors read the overview, call for papers with topics, submission guidelines and FAQ, the timeline, people and program. A single scrolling workshop page with large centered headings, alternating white and light grey bands, rounded tiles, blue and violet accents, and an animated illustration in the header where a person is wiped into anonymous blocks that still show expression and gaze.">
+<meta name="description" content="PriVision: Privacy-Preserving Vision, Seeing Without Identifying. A workshop on removing identity from visual data while keeping it useful. Current edition: CVPR 2027, Seattle.">
+<meta property="og:title" content="PriVision: Privacy-Preserving Vision workshop">
+<meta property="og:description" content="Seeing without identifying. Overview, call for papers, timeline, people and program. Current edition: CVPR 2027, Seattle.">
+<meta property="og:type" content="website">
+<!-- Share image: a full address, because many apps ignore a relative one. -->
+<meta property="og:image" content="https://privacy-preserving-vision.github.io/cvpr27/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="../">PriVision</a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#call">Call for papers</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== EDITION START (block 1: ribbon) ===================== -->
+<div class="edition" id="top">
+  <div class="wrap">
+    <div class="edition-main">
+      <p class="edition-name">CVPR 2027 Workshop</p>
+      <dl>
+        <div><dt>When</dt><dd>June 20 or 21, 2027, half day</dd></div>
+        <div><dt>Where</dt><dd>Seattle, USA</dd></div>
+        <div><dt>Room</dt><dd>To be announced</dd></div>
+      </dl>
+    </div>
+    <div class="editions">
+      <ul>
+        <li><a href="../#events">All PriVision events</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- ===================== EDITION END (block 1) ===================== -->
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Workshop on</p>
+    <h1>Privacy-Preserving Vision</h1>
+    <p class="tagline">Seeing Without Identifying</p>
+    <p class="lede">Most vision systems that observe people need not know who they are. PriVision brings together researchers in de-identification, biometrics, computational imaging and generative modeling to work out how.</p>
+    <figure class="viz">
+      <div class="viz-stage">
+        <canvas id="viz" role="img" aria-label="Animation. An illustrated person who smiles and looks around is wiped into anonymous blocks. The blocks hide who it is, but the eyes and mouth drawn over them still show the same expression and gaze."></canvas>
+        <span class="viz-tag left" aria-hidden="true">Identifiable</span>
+        <span class="viz-tag right" aria-hidden="true">De-identified</span>
+        <dl class="viz-readout" aria-hidden="true">
+          <div><dt>Expression</dt><dd id="viz-expression">Smiling</dd></div>
+          <div><dt>Gaze</dt><dd id="viz-gaze">Center</dd></div>
+          <div class="gone"><dt>Identity</dt><dd>Removed</dd></div>
+        </dl>
+      </div>
+      <figcaption>The de-identified view keeps expression and gaze, and drops identity.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<!-- Overview: describes the workshop itself. Normally unchanged between editions. -->
+<section id="overview" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Overview</h2>
+      <p class="sub">How can a vision system do its job while making it impossible, or as hard as possible, to identify the people it observes? Three questions organize the workshop.</p>
+    </div>
+
+    <div class="grid">
+      <article class="tile">
+        <p class="q">Q1</p>
+        <h3>Where is identity removed?</h3>
+        <p>This is a choice of trust boundary. The later the intervention, the further an identifiable signal travels before it is protected. The communities behind these four domains rarely meet.</p>
+        <div class="domains">
+          <div class="domain">
+            <span class="when">Before capture</span>
+            <strong>Physical</strong>
+            <div class="track" role="img" aria-label="Identifiable signal exists in no stage"><i></i><i></i><i></i></div>
+            <span class="track-caption">Perturbed at the source</span>
+            <p>Adversarial wearables, makeup, projected light</p>
+          </div>
+          <div class="domain">
+            <span class="when">During capture</span>
+            <strong>Sensor</strong>
+            <div class="track" role="img" aria-label="Identifiable signal exists in the sensor only"><i class="on"></i><i></i><i></i></div>
+            <span class="track-caption">Never leaves the camera</span>
+            <p>Privacy optics, dynamic PSFs, low resolution</p>
+          </div>
+          <div class="domain">
+            <span class="when">After capture</span>
+            <strong>Digital</strong>
+            <div class="track" role="img" aria-label="Identifiable signal exists in the sensor and the recorded data"><i class="on"></i><i class="on"></i><i></i></div>
+            <span class="track-caption">Recorded, then removed</span>
+            <p>Filtering, k-Same, adversarial and generative methods</p>
+          </div>
+          <div class="domain">
+            <span class="when">In representations</span>
+            <strong>Model</strong>
+            <div class="track" role="img" aria-label="Identifiable signal exists in the sensor, the recorded data and the model input"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <span class="track-caption">Task features only</span>
+            <p>Identity-free features, unlearning</p>
+          </div>
+        </div>
+        <div class="legend"><span class="sig">Identifiable signal exists</span><span>No identifiable signal</span></div>
+        <p class="small muted">The three bars stand for the sensor, the recorded data and the model input.</p>
+      </article>
+
+      <article class="tile half">
+        <p class="q">Q2</p>
+        <h3>What must survive?</h3>
+        <p>Downstream tasks need cues at three levels of perceptibility. Preserving the faintest ones is the hardest: methods that resynthesize a face can silently destroy the pulse.</p>
+        <ul class="rows">
+          <li><b>L1 · Macro cues</b><span>Demographics, expression, landmarks</span></li>
+          <li><b>L2 · Micro cues</b><span>Gaze, micro-expressions</span></li>
+          <li><b>L3 · Imperceptible cues</b><span>The rPPG pulse and other physiological signals</span></li>
+        </ul>
+      </article>
+
+      <article class="tile half">
+        <p class="q">Q3</p>
+        <h3>Against whom is privacy measured?</h3>
+        <p>A score against one recognizer does not establish anonymity. Perturbations that defeat recognizers can leave a face fully recognizable to people.</p>
+        <ul class="rows">
+          <li><b>Recognizer ensembles</b><span>Modern face and person recognition models</span></li>
+          <li><b>Adaptive attackers</b><span>Purification, inversion and reconstruction</span></li>
+          <li><b>Human observers</b><span>People who know, or can compare, the faces</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDITION START (block 2: call, timeline, people, program, contact) ===================== -->
+
+<section id="call">
+  <div class="wrap">
+    <div class="head">
+      <h2>Call for papers</h2>
+      <p class="sub">We invite papers on protecting identity in visual data, at any stage of the pipeline and against any adversary.</p>
+      <span class="status">Submission site on OpenReview: opening soon</span>
+    </div>
+
+    <h3 class="subhead first">Topics</h3>
+    <div class="grid">
+      <div class="tile wide">
+        <h4>Protection at every stage</h4>
+        <ul class="cols">
+          <li>Adversarial wearables and projected light</li>
+          <li>Privacy optics with fixed, learned and dynamic PSFs</li>
+          <li>Low-resolution, event, thermal, depth, LiDAR, radar and RF sensing</li>
+          <li>Adversarial, GAN and diffusion de-identification of images, video and 3D</li>
+          <li>Reversible and verifiable de-identification</li>
+          <li>Identity in embeddings and latents; identity-level unlearning</li>
+        </ul>
+      </div>
+      <div class="tile third">
+        <h4>Cross-domain co-design</h4>
+        <ul>
+          <li>How an intervention at one stage survives, compounds or cancels one at another</li>
+          <li>Optical encoders paired with generative restoration</li>
+        </ul>
+      </div>
+      <div class="tile third">
+        <h4>Utility across the hierarchy</h4>
+        <ul>
+          <li>Task-conditioned de-identification that preserves macro, micro and physiological cues</li>
+          <li>Identity-utility entanglement</li>
+          <li>Limits of the achievable privacy-utility frontier</li>
+        </ul>
+      </div>
+      <div class="tile third">
+        <h4>Attacks and evaluation</h4>
+        <ul>
+          <li>Recognizer ensembles and human observers as adversaries</li>
+          <li>Adaptive, purification, inversion and reconstruction attacks</li>
+          <li>Operational privacy at fixed false-accept rates</li>
+          <li>Annotation-free utility measurement; disaggregated reporting</li>
+        </ul>
+      </div>
+      <div class="tile third">
+        <h4>Beyond the face, into deployment</h4>
+        <ul>
+          <li>Joint de-identification of face, body, gait and behavioral channels</li>
+          <li>Data minimization by design</li>
+          <li>Consent and licensing of face and body data</li>
+          <li>Technical versus legal anonymization under the GDPR and the EU AI Act</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead">Submission guidelines</h3>
+    <p class="center muted narrow lead-in">Submissions are handled on OpenReview, and every author needs a complete OpenReview profile. Each paper receives at least two double-blind reviews. An author may appear on at most 10 submissions.</p>
+    <div class="grid">
+      <div class="tile half">
+        <h4>Archival track</h4>
+        <p>Full papers in the CVPR 2027 format and length limits. Accepted papers appear in the CVPR 2027 workshop proceedings.</p>
+        <dl class="meta">
+          <dt>Deadline</dt><dd>March 8, 2027 (AoE)</dd>
+          <dt>Submit</dt><dd>Link opening soon</dd>
+        </dl>
+      </div>
+      <div class="tile half">
+        <h4>Non-archival track</h4>
+        <p>Short papers and papers already accepted elsewhere. Accepted papers are presented as posters and are not published in the proceedings.</p>
+        <dl class="meta">
+          <dt>Deadline</dt><dd>April 20, 2027 (AoE)</dd>
+          <dt>Submit</dt><dd>Link opening soon</dd>
+        </dl>
+      </div>
+      <div class="tile half">
+        <h4>What every submission must state</h4>
+        <ul>
+          <li><strong>The adversary.</strong> Say which adversary your privacy claim covers: recognizers, adaptive attackers, human observers, or a combination.</li>
+          <li><strong>The utility.</strong> Say which utility levels (L1, L2, L3) your method targets.</li>
+          <li><strong>The data.</strong> Give the provenance, license and consent basis of every face, body or physiological dataset, and justify any use of non-consented data. Datasets with documented subject consent are preferred.</li>
+        </ul>
+      </div>
+      <div class="tile half">
+        <h4>Ethics policy</h4>
+        <ul>
+          <li>Attack papers must evaluate defenses, so that attack work advances protection.</li>
+          <li>Work whose primary aim is identifying people without their consent is out of scope.</li>
+          <li>Reviewers weigh data provenance alongside technical merit. Strong results do not offset missing consent.</li>
+          <li>We encourage reporting human identity matching, and results disaggregated by gender and ethnicity where the data permit.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="center muted follow">Eight accepted papers will be selected for oral spotlights, and there is a best student paper award.</p>
+
+    <h3 class="subhead">FAQ</h3>
+    <div class="tile narrow">
+      <dl class="faq">
+        <div><dt>My paper is already accepted at another venue. Can I present it?</dt><dd>Yes. Submit it to the non-archival track. It will be presented as a poster and will not appear in the proceedings.</dd></div>
+        <div><dt>Do I have to use a particular metric or benchmark?</dt><dd>No. You must state your adversary, your targeted utility levels and your data provenance. Which metrics you use is your choice.</dd></div>
+        <div><dt>My work is not about faces. Is it in scope?</dt><dd>Yes. Identity leaks through the body, gait and behavior as well as the face, and all of these are in scope.</dd></div>
+        <div><dt>Are attack papers welcome?</dt><dd>Yes, as long as the paper also evaluates defenses.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Timeline</h2>
+      <p class="sub">All deadlines are 23:59 Anywhere on Earth. Dates are tentative until the submission site opens.</p>
+    </div>
+    <!-- If a deadline moves, keep the old date struck through: <td class="when"><s>March 8</s> March 15, 2027</td> -->
+    <div class="tile narrow">
+      <div class="table-wrap">
+        <table class="stack">
+          <tbody>
+            <tr class="key"><td class="when">March 8, 2027</td><th scope="row">Paper submission deadline <span class="chip">Archival</span></th></tr>
+            <tr><td class="when">March 24, 2027</td><th scope="row">Decisions to authors <span class="chip">Archival</span></th></tr>
+            <tr><td class="when">April 20, 2027</td><th scope="row">Camera-ready papers due <span class="chip">Archival</span></th></tr>
+            <tr class="key"><td class="when">April 20, 2027</td><th scope="row">Paper submission deadline <span class="chip">Non-archival</span></th></tr>
+            <tr><td class="when">May 1, 2027</td><th scope="row">Decisions to authors <span class="chip">Non-archival</span></th></tr>
+            <tr class="key"><td class="when">June 20 or 21, 2027</td><th scope="row">Workshop at CVPR 2027, Seattle</th></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="head">
+      <h2>People</h2>
+    </div>
+
+    <h3 class="subhead first">Invited speakers</h3>
+    <p class="center muted lead-in">Three invited talks, one for each organizing question.</p>
+    <div class="people">
+      <div class="person">
+        <div class="photo open" aria-hidden="true">Q1</div>
+        <strong>To be announced</strong>
+        <span class="aff">Privacy at capture: optics and sensors</span>
+        <p><span class="chip">Q1</span><br>Where identity is removed</p>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">VŠ</span><img data-optional src="assets/people/vitomir-struc.jpg" alt="Portrait of Vitomir Štruc"></div>
+        <strong><a href="https://lmi.fe.uni-lj.si/en/vitomir-struc/">Vitomir Štruc</a></strong>
+        <span class="aff">University of Ljubljana</span>
+        <p><span class="chip">Q2</span><br>Privacy-enhancing face biometrics (tentative topic)</p>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">XL</span><img data-optional src="assets/people/xiaoming-liu.jpg" alt="Portrait of Xiaoming Liu"></div>
+        <strong><a href="https://cs.unc.edu/person/xiaoming-liu/">Xiaoming Liu</a></strong>
+        <span class="aff">The University of North Carolina at Chapel Hill</span>
+        <p><span class="chip">Q3</span><br>The recognizer as adversary (tentative topic)</p>
+      </div>
+    </div>
+
+    <h3 class="subhead">Organizers</h3>
+    <div class="people">
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">HW</span><img data-optional src="assets/people/hui-wei.jpg" alt="Portrait of Hui Wei"></div>
+        <strong><a href="https://weihui1308.github.io/">Hui Wei</a></strong>
+        <span class="aff">Center for Machine Vision and Signal Analysis, University of Oulu</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">GZ</span><img data-optional src="assets/people/guoying-zhao.jpg" alt="Portrait of Guoying Zhao"></div>
+        <strong><a href="https://gyzhao-nm.github.io/Guoying/">Guoying Zhao</a></strong>
+        <span class="aff">Center for Machine Vision and Signal Analysis, University of Oulu</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">ZW</span><img data-optional src="assets/people/zhixiang-wang.jpg" alt="Portrait of Zhixiang Wang"></div>
+        <strong><a href="https://lightchaserx.github.io/">Zhixiang Wang</a></strong>
+        <span class="aff">Alaya Lab</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">BS</span><img data-optional src="assets/people/bjorn-schuller.jpg" alt="Portrait of Björn W. Schuller"></div>
+        <strong><a href="http://www.schuller.one/">Björn W. Schuller</a></strong>
+        <span class="aff">Imperial College London and Technical University of Munich</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="program" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Program</h2>
+      <p class="sub">Preliminary running order for a 4.5-hour session. Clock times will be added once CVPR assigns the day and the time slot.</p>
+    </div>
+    <div class="tile narrow">
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td class="when">10 min</td><th scope="row">Opening: where, what, and against whom</th></tr>
+            <tr><td class="when">30 min</td><th scope="row">Invited talk 1 (Q1)<small>Privacy at capture: optics and sensors. Speaker to be announced.</small></th></tr>
+            <tr><td class="when">30 min</td><th scope="row">Invited talk 2 (Q2)<small>Vitomir Štruc</small></th></tr>
+            <tr><td class="when">30 min</td><th scope="row">Oral spotlights I<small>Four accepted papers, 7 minutes each</small></th></tr>
+            <tr class="break"><td class="when">40 min</td><th scope="row">Coffee break and poster session<small>Archival and non-archival papers</small></th></tr>
+            <tr><td class="when">30 min</td><th scope="row">Invited talk 3 (Q3)<small>Xiaoming Liu</small></th></tr>
+            <tr><td class="when">30 min</td><th scope="row">Oral spotlights II<small>Four accepted papers, 7 minutes each</small></th></tr>
+            <tr><td class="when">60 min</td><th scope="row">Panel: Private to whom? Recognizers, people, and the law<small>Speakers with industry and legal panelists. Half of the time is for audience questions.</small></th></tr>
+            <tr><td class="when">10 min</td><th scope="row">Closing and awards</th></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="center muted small follow">The workshop is in person. Everyone attending or presenting registers through CVPR 2027.</p>
+
+    <h3 class="subhead">Accepted papers</h3>
+    <p class="center muted">Oral spotlights and posters will be listed here after decisions.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head tight">
+      <h2>Contact</h2>
+      <p class="sub">Questions about the workshop or a submission go to Hui Wei.</p>
+    </div>
+    <p class="center email"><a href="mailto:hui.wei@oulu.fi">hui.wei@oulu.fi</a></p>
+    <div class="community">
+      <img src="assets/qr/discord.png" width="190" height="190" alt="QR code to join the Privacy-Preserving Vision server on Discord">
+      <div>
+        <h3>Join us on Discord</h3>
+        <p>Scan the code to join the Privacy-Preserving Vision server and talk with the organizers and other participants.</p>
+        <p><a href="https://discord.gg/Kfp7zp3NMK">discord.gg/Kfp7zp3NMK</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDITION END (block 2) ===================== -->
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>PriVision is held with the <a href="https://cvpr.thecvf.com/Conferences/2027">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2027</a>, Seattle, June 2027.</p>
+    <p><a href="../">PriVision home</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

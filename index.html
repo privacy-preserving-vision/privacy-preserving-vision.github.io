@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  PriVision home page. It says what PriVision is and lists every event.
+  Each event's website is a separate project; this page only links to them.
+
+  LINKS TO EVENT SITES
+  The CVPR 2027 workshop is linked as "cvpr27/" (three places: the About section, the Events list
+  and the footer). That works when the workshop site is served one folder below
+  this page, for example
+      this page       https://privacy-preserving-vision.github.io/
+      workshop site   https://privacy-preserving-vision.github.io/cvpr27/
+  With a different layout, replace "cvpr27/" with the workshop site's full address.
+
+  ADDING AN EVENT
+  1. Make the event's own site (copy the CVPR 2027 project and edit it).
+  2. Below, in the Events section, copy one <article class="event"> block and edit its date, place,
+     labels, title and link. Put the newest event first in its group.
+     Groups for tutorials and special issues are ready in a comment just below the workshops.
+  3. When an event is over, change its "Upcoming" label to "Past".
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriVision: Privacy-Preserving Vision</title>
+<meta name="claude:search" content="Home page of PriVision, Privacy-Preserving Vision: Seeing Without Identifying. It explains the three questions behind the initiative and lists its events, such as workshops, tutorials and special issues, each linking to its own page, followed by the team and contact details. A scrolling page with large centered headings, white and light grey bands, rounded tiles, blue and violet accents and an animated illustration in the header.">
+<meta name="description" content="PriVision: Privacy-Preserving Vision, Seeing Without Identifying. Workshops, tutorials and special issues on removing identity from visual data while keeping it useful.">
+<meta property="og:title" content="PriVision: Privacy-Preserving Vision">
+<meta property="og:description" content="Seeing without identifying. Workshops, tutorials and special issues on removing identity from visual data while keeping it useful.">
+<meta property="og:type" content="website">
+<!-- Share image: a full address, because many apps ignore a relative one. -->
+<meta property="og:image" content="https://privacy-preserving-vision.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">PriVision</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Ribbon: a standing one-line summary. It does not depend on any single event. -->
+<div class="edition" id="top">
+  <div class="wrap">
+    <p class="edition-name">Workshops, tutorials and special issues on privacy-preserving vision</p>
+    <div class="editions">
+      <ul>
+        <li><a href="#events">See all events</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PriVision</p>
+    <h1>Privacy-Preserving Vision</h1>
+    <p class="tagline">Seeing Without Identifying</p>
+    <p class="lede">Most vision systems that observe people need not know who they are. PriVision brings researchers together to work out how.</p>
+    <figure class="viz">
+      <div class="viz-stage">
+        <canvas id="viz" role="img" aria-label="Animation. An illustrated person who smiles and looks around is wiped into anonymous blocks. The blocks hide who it is, but the eyes and mouth drawn over them still show the same expression and gaze."></canvas>
+        <span class="viz-tag left" aria-hidden="true">Identifiable</span>
+        <span class="viz-tag right" aria-hidden="true">De-identified</span>
+        <dl class="viz-readout" aria-hidden="true">
+          <div><dt>Expression</dt><dd id="viz-expression">Smiling</dd></div>
+          <div><dt>Gaze</dt><dd id="viz-gaze">Center</dd></div>
+          <div class="gone"><dt>Identity</dt><dd>Removed</dd></div>
+        </dl>
+      </div>
+      <figcaption>The de-identified view keeps expression and gaze, and drops identity.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="head tight">
+      <h2>About</h2>
+      <p class="sub">How can a vision system do its job while making it impossible, or as hard as possible, to identify the people it observes?</p>
+    </div>
+    <p class="center"><a class="more" href="cvpr27/#overview">See how the CVPR 2027 workshop approaches it ›</a></p>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="head">
+      <h2>Events</h2>
+      <p class="sub">Every PriVision event has its own page with the call, dates, people and program.</p>
+    </div>
+
+    <h3 class="subhead first">Workshops</h3>
+    <div class="events narrow">
+      <article class="event">
+        <div class="when"><b>June 2027</b><span>Seattle, USA</span></div>
+        <div class="title">
+          <h4>PriVision at CVPR 2027</h4>
+          <div class="chips"><span class="chip soft">Workshop</span><span class="chip">Upcoming</span></div>
+        </div>
+        <a class="pill" href="cvpr27/">Open page</a>
+      </article>
+    </div>
+
+    <!-- Ready-made groups. To use one, move it out of this comment and edit the entry.
+
+    <h3 class="subhead">Tutorials</h3>
+    <div class="events narrow">
+      <article class="event">
+        <div class="when"><b>Month Year</b><span>City, Country</span></div>
+        <div class="title">
+          <h4>Tutorial title at Venue Year</h4>
+          <div class="chips"><span class="chip soft">Tutorial</span><span class="chip">Upcoming</span></div>
+        </div>
+        <a class="pill" href="venueyy-tutorial/">Open page</a>
+      </article>
+    </div>
+
+    <h3 class="subhead">Special issues</h3>
+    <div class="events narrow">
+      <article class="event">
+        <div class="when"><b>Journal name</b><span>Submissions due Month Day, Year</span></div>
+        <div class="title">
+          <h4>Special issue title</h4>
+          <div class="chips"><span class="chip soft">Special issue</span><span class="chip">Open</span></div>
+        </div>
+        <a class="pill" href="journal-si/">Open page</a>
+      </article>
+    </div>
+    -->
+
+    <p class="center muted follow">Tutorials and special issues will be listed here as they are announced.</p>
+  </div>
+</section>
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Team</h2>
+    </div>
+    <div class="people">
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">HW</span><img data-optional src="assets/people/hui-wei.jpg" alt="Portrait of Hui Wei"></div>
+        <strong><a href="https://weihui1308.github.io/">Hui Wei</a></strong>
+        <span class="aff">Center for Machine Vision and Signal Analysis, University of Oulu</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">GZ</span><img data-optional src="assets/people/guoying-zhao.jpg" alt="Portrait of Guoying Zhao"></div>
+        <strong><a href="https://gyzhao-nm.github.io/Guoying/">Guoying Zhao</a></strong>
+        <span class="aff">Center for Machine Vision and Signal Analysis, University of Oulu</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">ZW</span><img data-optional src="assets/people/zhixiang-wang.jpg" alt="Portrait of Zhixiang Wang"></div>
+        <strong><a href="https://lightchaserx.github.io/">Zhixiang Wang</a></strong>
+        <span class="aff">Alaya Lab</span>
+      </div>
+      <div class="person">
+        <div class="photo"><span aria-hidden="true">BS</span><img data-optional src="assets/people/bjorn-schuller.jpg" alt="Portrait of Björn W. Schuller"></div>
+        <strong><a href="http://www.schuller.one/">Björn W. Schuller</a></strong>
+        <span class="aff">Imperial College London and Technical University of Munich</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head tight">
+      <h2>Contact</h2>
+      <p class="sub">Questions about PriVision or any of its events go to Hui Wei.</p>
+    </div>
+    <p class="center email"><a href="mailto:hui.wei@oulu.fi">hui.wei@oulu.fi</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>PriVision · Privacy-Preserving Vision: Seeing Without Identifying</p>
+    <p><a href="cvpr27/">CVPR 2027 workshop</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
